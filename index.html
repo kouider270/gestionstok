@@ -4,140 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KBN STOK v2.2 - برنامج إدارة محلك</title>
+<meta name="description" content="KBN STOK v2.2 - بيع سريع، مخزون دقيق، تقارير واضحة. بدون اشتراك شهري.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
-body{background:#f6f8fb;color:#0f2040;line-height:1.7}
-a{color:#0b6cff;text-decoration:none}
-header{position:sticky;top:0;background:#0f2040;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:10;flex-wrap:wrap;gap:10px}
-header b{font-size:22px} header b span{color:#2ee6a8}
-.lang button{border:1px solid #fff;background:transparent;color:#fff;padding:7px 12px;border-radius:20px;cursor:pointer;margin:0 3px}
-.lang button.active{background:#fff;color:#0f2040}
-.wrap{max-width:1080px;margin:auto;padding:24px 18px}
-.hero{background:linear-gradient(135deg,#0f2040,#0b6cff);color:#fff;border-radius:20px;padding:36px 26px;text-align:center}
-.hero h1{font-size:38px;line-height:1.3}.hero p{opacity:.92;margin:14px auto;max-width:700px}
-.badges span{display:inline-block;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:20px;margin:4px;font-size:14px}
-.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;margin:8px 6px}
-.btn-green{background:#00c853;color:#fff}.btn-white{background:#fff;color:#0f2040}.btn-dark{background:#0f2040;color:#fff}
-.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.07);margin:18px 0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+:root{--navy:#0f2040;--blue:#0b6cff;--green:#00c853;--mint:#2ee6a8;--bg:#f4f6fb;--card:#fff;--text:#12233f;--muted:#66728a;--radius:18px;--shadow:0 10px 30px rgba(15,32,64,.08)}
+body{background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 18px 30px}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(15,32,64,.92);backdrop-filter:blur(12px);color:#fff}
+.header-in{max-width:1120px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;letter-spacing:.2px}.logo span{color:var(--mint)}
+.logo small{display:block;font-size:11px;font-weight:600;opacity:.7;letter-spacing:.8px}
+.lang{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px}
+.lang button{border:0;background:transparent;color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.lang button.active{background:#fff;color:var(--navy)}
+/* Hero */
+.hero{margin:22px 0;background:radial-gradient(900px 300px at 20% 0%,rgba(46,230,168,.35),transparent 60%),linear-gradient(135deg,#0f2040,#0b6cff 75%);color:#fff;border-radius:24px;padding:44px 28px;text-align:center;overflow:hidden;position:relative}
+.hero h1{font-size:40px;line-height:1.25;max-width:820px;margin:auto}
+.hero p{opacity:.92;margin:16px auto;max-width:720px;font-size:17px}
+.badges{margin:16px 0 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:999px;font-size:14px;font-weight:600}
+.btn{display:inline-block;padding:14px 24px;border-radius:13px;font-weight:800;margin:8px 6px;transition:.2s;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff}.btn-white{background:#fff;color:var(--navy)}.btn-dark{background:var(--navy);color:#fff}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none}
+.hero-note{font-size:13px;opacity:.75;margin-top:10px}
+/* Sections */
+h2{margin:30px 0 10px;font-size:27px}
+.section-sub{color:var(--muted);margin-bottom:14px}
+.card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin:16px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.feature h3{margin-bottom:8px;color:#0b6cff}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.gallery img{width:100%;height:auto;min-height:140px;object-fit:cover;border-radius:12px}
-.gallery figure{background:#fff;padding:10px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.07)}
-.gallery figcaption{text-align:center;font-weight:700;padding:8px}
-.video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px}
+.feature{transition:.2s;border:1px solid #eef1f7}
+.feature:hover{transform:translateY(-4px);border-color:#dbe7ff}
+.feature .icon{font-size:28px;width:52px;height:52px;border-radius:14px;background:#eef4ff;display:grid;place-items:center;margin-bottom:12px}
+.feature h3{margin-bottom:6px;color:var(--blue);font-size:18px}
+.feature p{color:var(--muted);font-size:15px}
+/* Video */
+.video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;background:#000}
 .video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.price{font-size:32px;font-weight:800;color:#0b6cff}.price small{font-size:16px;color:#333}
-h2{margin:22px 0 8px;font-size:26px}
-footer{text-align:center;color:#666;padding:20px;font-size:14px}
-.note{background:#fff3cd;padding:12px;border-radius:10px;font-size:14px}
-@media(max-width:600px){.hero h1{font-size:28px}}
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.gallery figure{background:#fff;padding:10px;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;cursor:zoom-in;transition:.2s;border:1px solid #eef1f7}
+.gallery figure:hover{transform:translateY(-3px)}
+.gallery img{width:100%;height:210px;object-fit:cover;border-radius:11px;background:#eef1f7}
+.gallery figcaption{text-align:center;font-weight:700;padding:9px 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:stretch}
+.price-card{position:relative;overflow:hidden}
+.price-card.popular{border:2px solid var(--blue)}
+.price-card.free{border:2px solid var(--green)}
+.badge-top{position:absolute;top:14px;inset-inline-end:14px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.price-card.free .badge-top{background:var(--green)}
+.price{font-size:34px;font-weight:900;color:var(--blue);margin:10px 0}
+.price small{font-size:16px;color:var(--muted);font-weight:600}
+.check{list-style:none;margin:12px 0;color:#33415c;font-size:15px}.check li{padding:5px 0}.check li::before{content:"✓ ";color:var(--green);font-weight:900}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:#f0f5ff;border-radius:14px;padding:18px}.step b{font-size:28px;color:var(--blue);display:block}
+/* FAQ */
+details{background:#fff;border-radius:12px;padding:16px 18px;margin:10px 0;box-shadow:var(--shadow);cursor:pointer}
+details summary{font-weight:800;list-style:none} details summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);margin-top:8px}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(5,12,30,.9);display:none;place-items:center;z-index:100;padding:18px}
+.lightbox.open{display:grid}.lightbox img{max-width:min(920px,100%);max-height:82vh;border-radius:14px;object-fit:contain;background:#fff}
+.lightbox button{position:absolute;top:18px;inset-inline-end:18px;background:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.lightbox p{color:#fff;text-align:center;margin-top:10px;font-weight:700}
+footer{text-align:center;color:#66728a;padding:22px;font-size:14px}
+footer a{color:var(--blue)}
+@media(max-width:600px){.hero{padding:32px 18px}.hero h1{font-size:28px}.gallery img{height:180px}.header-in{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
-<header><b>KBN <span>STOK</span> v2.2</b><div class="lang"><button onclick="setLang('ar')" id="b-ar" class="active">العربية</button><button onclick="setLang('fr')" id="b-fr">Français</button><button onclick="setLang('en')" id="b-en">English</button></div></header>
+<header><div class="header-in"><div class="logo">KBN <span>STOK</span> v2.2<small>SHOP MANAGEMENT • POINT OF SALE</small></div><div class="lang"><button onclick="setLang('ar')" id="b-ar" class="active">العربية</button><button onclick="setLang('fr')" id="b-fr">Français</button><button onclick="setLang('en')" id="b-en">English</button></div></div></header>
+
 <div class="wrap">
 <div class="hero">
 <h1 data-i="hero_title">برنامج إدارة محلك بدون اشتراك شهري</h1>
 <p data-i="hero_sub">جرّب KBN STOK v2.2 مجاناً لمدة 10 أيام. بيع سريع، مخزون دقيق، تقارير واضحة.</p>
-<div class="badges"><span>✅ Offline 100%</span><span>✅ بدون اشتراك شهري</span><span>🌍 عربي / فرنسي / إنجليزي</span><span>🖥️ جهاز واحد أو شبكة</span></div><br>
-<a class="btn btn-green" href="https://payhip.com/b/Ldmp1" data-i="cta_trial">⬇ تحميل النسخة التجريبية - مجاناً</a>
-<a class="btn btn-white" href="https://payhip.com/b/kZIg1" data-i="cta_buy">🛒 شراء النسخة الرسمية</a>
+<div class="badges"><span>✅ Offline 100%</span><span>✅ بدون اشتراك شهري</span><span>🌍 عربي / فرنسي / إنجليزي</span><span>🖥️ جهاز واحد أو شبكة</span></div>
+<div><a class="btn btn-green" href="https://payhip.com/b/Ldmp1" data-i="cta_trial">⬇ تحميل النسخة التجريبية - مجاناً</a>
+<a class="btn btn-white" href="https://payhip.com/b/kZIg1" data-i="cta_buy">🛒 شراء النسخة الرسمية</a></div>
+<div class="hero-note" data-i="hero_note">دفع مرة واحدة • بدون اشتراك • يعمل Offline</div>
 </div>
 
-<div class="card"><h2 data-i="video_title">🎬 شاهد الفيديو</h2><div class="video"><iframe src="https://www.youtube.com/embed/v_1BPSCo7G4" allowfullscreen></iframe></div><p style="text-align:center;margin-top:10px"><a href="https://youtu.be/v_1BPSCo7G4" target="_blank">https://youtu.be/v_1BPSCo7G4</a></p></div>
+<div class="card"><h2 style="margin-top:0" data-i="video_title">🎬 شاهد الفيديو</h2><div class="video"><iframe src="https://www.youtube.com/embed/v_1BPSCo7G4" allowfullscreen></iframe></div><p style="text-align:center;margin-top:10px"><a href="https://youtu.be/v_1BPSCo7G4" target="_blank">https://youtu.be/v_1BPSCo7G4</a></p></div>
 
-<h2 data-i="feat_title">✨ ماذا يشمل البرنامج؟</h2>
+<h2 data-i="feat_title">✨ ماذا يشمل البرنامج؟</h2><p class="section-sub" data-i="feat_sub">كل ما يحتاجه محلك في برنامج واحد، سريع وسهل.</p>
 <div class="grid">
-<div class="card feature"><h3>🧾 Caisse - نقطة البيع</h3><p data-i="f1">بيع سريع مع قارئ الباركود، تعديل الكمية بالأسهم، وخصم بمبلغ ثابت لكل منتج.</p></div>
-<div class="card feature"><h3>📦 Produits & Stock</h3><p data-i="f2">إدارة المنتجات والمخزون بشكل واضح، مع لون مميز للمنتجات منخفضة المخزون.</p></div>
-<div class="card feature"><h3>⚠️ Alertes Stock</h3><p data-i="f3">تنبيهات فورية عندما يقترب أي منتج من النفاد.</p></div>
-<div class="card feature"><h3>📊 Rapports</h3><p data-i="f4">تقارير المبيعات، قائمة السلع المباعة، عدد المبيعات لكل منتج، والأرباح.</p></div>
-<div class="card feature"><h3>🤝 Fournisseurs et dépenses</h3><p data-i="f5">إدارة المورّدين والمصاريف في مكان واحد.</p></div>
-<div class="card feature"><h3>🏪 لمن يناسب؟</h3><p data-i="f6">محلات البقالة، بيع الهواتف، وقطع غيار السيارات.</p></div>
+<div class="card feature"><div class="icon">🧾</div><h3>Caisse - نقطة البيع</h3><p data-i="f1">بيع سريع مع قارئ الباركود، تعديل الكمية بالأسهم، وخصم بمبلغ ثابت لكل منتج.</p></div>
+<div class="card feature"><div class="icon">📦</div><h3>Produits &amp; Stock</h3><p data-i="f2">إدارة المنتجات والمخزون بشكل واضح، مع لون مميز للمنتجات منخفضة المخزون.</p></div>
+<div class="card feature"><div class="icon">⚠️</div><h3>Alertes Stock</h3><p data-i="f3">تنبيهات فورية عندما يقترب أي منتج من النفاد.</p></div>
+<div class="card feature"><div class="icon">📊</div><h3>Rapports</h3><p data-i="f4">تقارير المبيعات، قائمة السلع المباعة، عدد المبيعات لكل منتج، والأرباح.</p></div>
+<div class="card feature"><div class="icon">🤝</div><h3>Fournisseurs et dépenses</h3><p data-i="f5">إدارة المورّدين والمصاريف في مكان واحد.</p></div>
+<div class="card feature"><div class="icon">🏪</div><h3 data-i="f6h">لمن يناسب؟</h3><p data-i="f6">محلات البقالة، بيع الهواتف، وقطع غيار السيارات.</p></div>
 </div>
 
-<h2 data-i="gal_title">🖼️ معرض الصور</h2>
+<h2 data-i="gal_title">🖼️ معرض الصور</h2><p class="section-sub" data-i="gal_sub">اضغط على أي صورة لتكبيرها. الصور تُقرأ تلقائياً من مجلد photo.</p>
 <div class="gallery" id="gallery"></div>
-<p id="gallery-empty" style="display:none;text-align:center;color:#666">لا توجد صور بعد في مجلد photo - ضع صورك في photo/ وستظهر هنا تلقائيا.</p>
-
+<p id="gallery-empty" style="display:none;text-align:center;color:#666;padding:18px">لا توجد صور بعد في مجلد photo - ضع صورك في photo/ وستظهر هنا تلقائيا.</p>
 
 <h2 data-i="price_title">💰 الأسعار والعروض</h2>
 <div class="pricing">
-<div class="card" style="border:2px solid #00c853"><h2 data-i="trial_h">🆓 النسخة التجريبية</h2><p data-i="trial_d">جميع المميزات مجاناً لمدة 10 أيام كاملة.</p><div class="price">0 دج / 0 $</div><p data-i="trial_p">داخل الجزائر: مجاني<br>دولي: Free</p><a class="btn btn-green" href="https://payhip.com/b/Ldmp1" data-i="cta_trial">تحميل التجريبية</a><br><small>https://payhip.com/b/Ldmp1</small></div>
-<div class="card" style="border:2px solid #0b6cff"><h2 data-i="off_h">⭐ النسخة الرسمية</h2><p data-i="off_d">نسخة كاملة مدى الحياة، دفع مرة واحدة فقط، بدون اشتراك.</p><div class="price">6000 دج <small>/ $20</small></div><p data-i="off_p">داخل الجزائر: 6000 دج<br>دولي: $20 - One-Time Payment</p><a class="btn btn-dark" href="https://payhip.com/b/kZIg1" data-i="cta_buy">شراء الرسمية</a><br><small>https://payhip.com/b/kZIg1</small></div>
+<div class="card price-card free"><span class="badge-top" data-i="badge_free">ابدأ مجاناً</span><h2 data-i="trial_h">🆓 النسخة التجريبية</h2><p data-i="trial_d">جميع المميزات مجاناً لمدة 10 أيام كاملة.</p><div class="price">0 دج / 0 $</div><ul class="check"><li data-i="trial_c1">كل المميزات مفتوحة</li><li data-i="trial_c2">بدون بطاقة بنكية</li><li data-i="trial_c3">تثبيت سريع</li></ul><p data-i="trial_p">داخل الجزائر: مجاني<br>دولي: Free</p><a class="btn btn-green" href="https://payhip.com/b/Ldmp1" data-i="cta_trial">تحميل التجريبية</a><br><small>https://payhip.com/b/Ldmp1</small></div>
+<div class="card price-card popular"><span class="badge-top" data-i="badge_best">الأكثر طلباً</span><h2 data-i="off_h">⭐ النسخة الرسمية</h2><p data-i="off_d">نسخة كاملة مدى الحياة، دفع مرة واحدة فقط، بدون اشتراك.</p><div class="price">6000 دج <small>/ $20</small></div><ul class="check"><li data-i="off_c1">مدى الحياة</li><li data-i="off_c2">دفع مرة واحدة</li><li data-i="off_c3">بدون اشتراك شهري</li></ul><p data-i="off_p">داخل الجزائر: 6000 دج<br>دولي: $20 - One-Time Payment</p><a class="btn btn-dark" href="https://payhip.com/b/kZIg1" data-i="cta_buy">شراء الرسمية</a><br><small>https://payhip.com/b/kZIg1</small></div>
 </div>
 
-<div class="card"><h2 data-i="how_title">🚀 كيف تبدأ؟</h2><p data-i="how_d">1. حمّل النسخة التجريبية &nbsp; 2. استخدمها مجاناً 10 أيام &nbsp; 3. إذا أعجبك البرنامج، احصل على الرسمية.</p></div>
-<div class="card"><h2>❓ أسئلة شائعة</h2><p><b>هل يحتاج انترنت؟</b> لا، يعمل Offline بالكامل.<br><b>هل يعمل على شبكة؟</b> نعم، جهاز واحد أو شبكة مع عدة نقاط دفع.<br><b>اللغات؟</b> العربية، الفرنسية، الإنجليزية.</p></div>
+<div class="card"><h2 style="margin-top:0" data-i="how_title">🚀 كيف تبدأ؟</h2><div class="steps"><div class="step"><b>1</b><strong data-i="step1">حمّل التجريبية</strong><p data-i="step1_d">جرّبها مجاناً في محلك.</p></div><div class="step"><b>2</b><strong data-i="step2">استعملها 10 أيام</strong><p data-i="step2_d">بيع، مخزون، وتقارير.</p></div><div class="step"><b>3</b><strong data-i="step3">اشترِ الرسمية</strong><p data-i="step3_d">إذا أعجبك البرنامج.</p></div></div></div>
+
+<div class="card"><h2 style="margin-top:0">❓ أسئلة شائعة</h2>
+<details open><summary>هل يحتاج انترنت؟</summary><p>لا، يعمل Offline بالكامل.</p></details>
+<details><summary>هل يعمل على شبكة؟</summary><p>نعم، جهاز واحد أو شبكة مع عدة نقاط دفع.</p></details>
+<details><summary>اللغات؟</summary><p>العربية، الفرنسية، الإنجليزية.</p></details>
+</div>
 </div>
 <footer>KBN STOK v2.2 © 2026 - <a href="https://payhip.com/b/Ldmp1">Trial</a> | <a href="https://payhip.com/b/kZIg1">Official</a> | <a href="https://youtu.be/v_1BPSCo7G4">YouTube</a></footer>
+
+<div class="lightbox" id="lightbox"><button onclick="closeLight()">✕</button><div><img id="lightImg" src="" alt=""><p id="lightCap"></p></div></div>
+
 <script>
 const T={
-ar:{hero_title:"برنامج إدارة محلك بدون اشتراك شهري",hero_sub:"جرّب KBN STOK v2.2 مجاناً لمدة 10 أيام. بيع سريع، مخزون دقيق، تقارير واضحة.",cta_trial:"⬇ تحميل النسخة التجريبية - مجاناً",cta_buy:"🛒 شراء النسخة الرسمية",video_title:"🎬 شاهد الفيديو",feat_title:"✨ ماذا يشمل البرنامج؟",f1:"بيع سريع مع قارئ الباركود، تعديل الكمية بالأسهم، وخصم بمبلغ ثابت لكل منتج.",f2:"إدارة المنتجات والمخزون بشكل واضح، مع لون مميز للمنتجات منخفضة المخزون.",f3:"تنبيهات فورية عندما يقترب أي منتج من النفاد.",f4:"تقارير المبيعات، قائمة السلع المباعة، عدد المبيعات لكل منتج، والأرباح.",f5:"إدارة المورّدين والمصاريف في مكان واحد.",f6:"محلات البقالة، بيع الهواتف، وقطع غيار السيارات.",gal_title:"🖼️ معرض الصور",gal_note:"لتبديل أي صورة: استبدل الملف في مجلد photo بنفس الاسم. مثال: ضع لقطتك الحقيقية مكان photo/caisse.jpg",price_title:"💰 الأسعار والعروض",trial_h:"🆓 النسخة التجريبية",trial_d:"جميع المميزات مجاناً لمدة 10 أيام كاملة.",trial_p:"داخل الجزائر: مجاني<br>دولي: Free",off_h:"⭐ النسخة الرسمية",off_d:"نسخة كاملة مدى الحياة، دفع مرة واحدة فقط، بدون اشتراك.",off_p:"داخل الجزائر: 6000 دج<br>دولي: $20 - One-Time Payment",how_title:"🚀 كيف تبدأ؟",how_d:"1. حمّل النسخة التجريبية   2. استخدمها مجاناً 10 أيام   3. إذا أعجبك البرنامج، احصل على الرسمية."},
-fr:{hero_title:"Gérez votre magasin sans abonnement mensuel",hero_sub:"Essayez KBN STOK v2.2 gratuitement pendant 10 jours. Vente rapide, stock précis, rapports clairs.",cta_trial:"⬇ Télécharger la version d'essai - Gratuit",cta_buy:"🛒 Acheter la version officielle",video_title:"🎬 Regardez la vidéo",feat_title:"✨ Que contient le logiciel ?",f1:"Vente rapide avec lecteur code-barres, modification des quantités, remise à montant fixe.",f2:"Gestion claire des produits et du stock, avec couleur pour stock faible.",f3:"Alertes instantanées quand un produit est sur le point de s'épuiser.",f4:"Rapports de ventes, liste des produits vendus, ventes par produit, bénéfices.",f5:"Gestion des fournisseurs et des dépenses en un seul endroit.",f6:"Épiceries, magasins de téléphones, pièces détachées auto.",gal_title:"🖼️ Galerie photos",gal_note:"Pour changer une photo : remplacez le fichier dans le dossier photo avec le même nom. Ex : photo/caisse.jpg",price_title:"💰 Prix et offres",trial_h:"🆓 Version d'essai",trial_d:"Toutes les fonctionnalités gratuites pendant 10 jours.",trial_p:"En Algérie : Gratuit<br>International : Free",off_h:"⭐ Version officielle",off_d:"Version complète à vie, paiement unique, sans abonnement.",off_p:"En Algérie : 6000 DZD<br>International : $20 - Paiement unique",how_title:"🚀 Comment commencer ?",how_d:"1. Téléchargez l'essai   2. Utilisez-le 10 jours gratuits   3. Si vous aimez, achetez l'officielle."},
-en:{hero_title:"Manage your shop with no monthly subscription",hero_sub:"Try KBN STOK v2.2 FREE for 10 days. Fast selling, accurate stock, clear reports.",cta_trial:"⬇ Download Trial - FREE",cta_buy:"🛒 Buy Official Version",video_title:"🎬 Watch the video",feat_title:"✨ What does it include?",f1:"Fast selling with barcode scanner, quantity adjustment, fixed-amount discount.",f2:"Clear product and stock management, with color for low-stock products.",f3:"Instant alerts when any product is about to run out.",f4:"Sales reports, sold items list, sales count per product, profits.",f5:"Manage suppliers and expenses in one place.",f6:"Grocery shops, phone shops, auto parts shops.",gal_title:"🖼️ Photo Gallery",gal_note:"To replace a photo: overwrite the file in photo/ folder with same name. Example: photo/caisse.jpg",price_title:"💰 Prices & Offers",trial_h:"🆓 Trial Version",trial_d:"All features FREE for 10 full days.",trial_p:"In Algeria: Free<br>International: Free",off_h:"⭐ Official Version",off_d:"Full lifetime version, one-time payment, no subscription.",off_p:"In Algeria: 6000 DZD<br>International: $20 - One-Time Payment",how_title:"🚀 How to start?",how_d:"1. Download trial   2. Use it FREE 10 days   3. If you like it, get the official."}
+ar:{hero_title:"برنامج إدارة محلك بدون اشتراك شهري",hero_sub:"جرّب KBN STOK v2.2 مجاناً لمدة 10 أيام. بيع سريع، مخزون دقيق، تقارير واضحة.",hero_note:"دفع مرة واحدة • بدون اشتراك • يعمل Offline",cta_trial:"⬇ تحميل النسخة التجريبية - مجاناً",cta_buy:"🛒 شراء النسخة الرسمية",video_title:"🎬 شاهد الفيديو",feat_title:"✨ ماذا يشمل البرنامج؟",feat_sub:"كل ما يحتاجه محلك في برنامج واحد، سريع وسهل.",f1:"بيع سريع مع قارئ الباركود، تعديل الكمية بالأسهم، وخصم بمبلغ ثابت لكل منتج.",f2:"إدارة المنتجات والمخزون بشكل واضح، مع لون مميز للمنتجات منخفضة المخزون.",f3:"تنبيهات فورية عندما يقترب أي منتج من النفاد.",f4:"تقارير المبيعات، قائمة السلع المباعة، عدد المبيعات لكل منتج، والأرباح.",f5:"إدارة المورّدين والمصاريف في مكان واحد.",f6h:"لمن يناسب؟",f6:"محلات البقالة، بيع الهواتف، وقطع غيار السيارات.",gal_title:"🖼️ معرض الصور",gal_sub:"اضغط على أي صورة لتكبيرها. الصور تُقرأ تلقائياً من مجلد photo.",price_title:"💰 الأسعار والعروض",badge_free:"ابدأ مجاناً",badge_best:"الأكثر طلباً",trial_h:"🆓 النسخة التجريبية",trial_d:"جميع المميزات مجاناً لمدة 10 أيام كاملة.",trial_c1:"كل المميزات مفتوحة",trial_c2:"بدون بطاقة بنكية",trial_c3:"تثبيت سريع",trial_p:"داخل الجزائر: مجاني<br>دولي: Free",off_h:"⭐ النسخة الرسمية",off_d:"نسخة كاملة مدى الحياة، دفع مرة واحدة فقط، بدون اشتراك.",off_c1:"مدى الحياة",off_c2:"دفع مرة واحدة",off_c3:"بدون اشتراك شهري",off_p:"داخل الجزائر: 6000 دج<br>دولي: $20 - One-Time Payment",how_title:"🚀 كيف تبدأ؟",step1:"حمّل التجريبية",step1_d:"جرّبها مجاناً في محلك.",step2:"استعملها 10 أيام",step2_d:"بيع، مخزون، وتقارير.",step3:"اشترِ الرسمية",step3_d:"إذا أعجبك البرنامج."},
+fr:{hero_title:"Gérez votre magasin sans abonnement mensuel",hero_sub:"Essayez KBN STOK v2.2 gratuitement pendant 10 jours. Vente rapide, stock précis, rapports clairs.",hero_note:"Paiement unique • Sans abonnement • Fonctionne hors ligne",cta_trial:"⬇ Télécharger la version d'essai - Gratuit",cta_buy:"🛒 Acheter la version officielle",video_title:"🎬 Regardez la vidéo",feat_title:"✨ Que contient le logiciel ?",feat_sub:"Tout ce dont votre magasin a besoin, dans un seul logiciel rapide et simple.",f1:"Vente rapide avec lecteur code-barres, modification des quantités, remise à montant fixe.",f2:"Gestion claire des produits et du stock, avec couleur pour stock faible.",f3:"Alertes instantanées quand un produit est sur le point de s'épuiser.",f4:"Rapports de ventes, liste des produits vendus, ventes par produit, bénéfices.",f5:"Gestion des fournisseurs et des dépenses en un seul endroit.",f6h:"Pour qui ?",f6:"Épiceries, magasins de téléphones, pièces détachées auto.",gal_title:"🖼️ Galerie photos",gal_sub:"Cliquez sur une photo pour l'agrandir. Les photos sont lues automatiquement depuis le dossier photo.",price_title:"💰 Prix et offres",badge_free:"Commencez gratuitement",badge_best:"Le plus demandé",trial_h:"🆓 Version d'essai",trial_d:"Toutes les fonctionnalités gratuites pendant 10 jours.",trial_c1:"Toutes les fonctionnalités",trial_c2:"Sans carte bancaire",trial_c3:"Installation rapide",trial_p:"En Algérie : Gratuit<br>International : Free",off_h:"⭐ Version officielle",off_d:"Version complète à vie, paiement unique, sans abonnement.",off_c1:"À vie",off_c2:"Paiement unique",off_c3:"Sans abonnement mensuel",off_p:"En Algérie : 6000 DZD<br>International : $20 - Paiement unique",how_title:"🚀 Comment commencer ?",step1:"Téléchargez l'essai",step1_d:"Essayez-le gratuitement dans votre magasin.",step2:"Utilisez-le 10 jours",step2_d:"Vente, stock et rapports.",step3:"Achetez l'officielle",step3_d:"Si vous l'aimez."},
+en:{hero_title:"Manage your shop with no monthly subscription",hero_sub:"Try KBN STOK v2.2 FREE for 10 days. Fast selling, accurate stock, clear reports.",hero_note:"One-time payment • No subscription • Works offline",cta_trial:"⬇ Download Trial - FREE",cta_buy:"🛒 Buy Official Version",video_title:"🎬 Watch the video",feat_title:"✨ What does it include?",feat_sub:"Everything your shop needs in one fast and simple software.",f1:"Fast selling with barcode scanner, quantity adjustment, fixed-amount discount.",f2:"Clear product and stock management, with color for low-stock products.",f3:"Instant alerts when any product is about to run out.",f4:"Sales reports, sold items list, sales count per product, profits.",f5:"Manage suppliers and expenses in one place.",f6h:"Who is it for?",f6:"Grocery shops, phone shops, auto parts shops.",gal_title:"🖼️ Photo Gallery",gal_sub:"Click any photo to enlarge. Photos are read automatically from the photo folder.",price_title:"💰 Prices & Offers",badge_free:"Start free",badge_best:"Most popular",trial_h:"🆓 Trial Version",trial_d:"All features FREE for 10 full days.",trial_c1:"All features unlocked",trial_c2:"No bank card needed",trial_c3:"Quick install",trial_p:"In Algeria: Free<br>International: Free",off_h:"⭐ Official Version",off_d:"Full lifetime version, one-time payment, no subscription.",off_c1:"Lifetime",off_c2:"One-time payment",off_c3:"No monthly subscription",off_p:"In Algeria: 6000 DZD<br>International: $20 - One-Time Payment",how_title:"🚀 How to start?",step1:"Download the trial",step1_d:"Try it free in your shop.",step2:"Use it for 10 days",step2_d:"Sales, stock and reports.",step3:"Buy the official",step3_d:"If you like it."}
 };
 function setLang(l){document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');document.querySelectorAll('[data-i]').forEach(e=>{let k=e.getAttribute('data-i');if(T[l][k]) e.innerHTML=T[l][k];});['ar','fr','en'].forEach(x=>document.getElementById('b-'+x).classList.toggle('active',x===l));}
+function closeLight(){document.getElementById('lightbox').classList.remove('open')}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target.id==='lightbox') closeLight()});
 </script>
-
-
 <script>
-// === Gallery: reads REAL files from photo/ folder beside index.html ===
-// Uses GitHub API to list the folder, so ANY name / ANY number of images works.
-// No fixed names, no need to edit code when you add a photo.
 (function(){
-  var gallery = document.getElementById('gallery');
-  var empty = document.getElementById('gallery-empty');
-  if(!gallery) return;
-  // ---- CONFIG: leave empty for auto-detect on GitHub Pages ----
-  // If auto-detect fails, fill these two lines manually:
-  // var CONFIG = { owner: "YOUR-GITHUB-USERNAME", repo: "YOUR-REPO-NAME", branch: "main" };
-  var CONFIG = { owner: "", repo: "", branch: "main" };
-  function show(src, name){
-    var fig=document.createElement('figure');
-    var im=document.createElement('img'); im.src=src; im.alt=name; im.loading='lazy';
-    var cap=document.createElement('figcaption'); cap.textContent=name;
-    fig.appendChild(im); fig.appendChild(cap); gallery.appendChild(fig);
-    if(empty) empty.style.display='none';
-  }
-  function isImage(name){ return /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(name); }
-  // 1) Try to detect repo from URL: https://OWNER.github.io/REPO/...
-  var host = window.location.hostname;
-  var path = window.location.pathname.split('/').filter(Boolean);
-  if(!CONFIG.owner && host.endsWith('.github.io')){
-    CONFIG.owner = host.split('.')[0];
-    if(path.length>0) CONFIG.repo = path[0];
-  }
-  // 2) If we are on GitHub Pages, list photo/ via GitHub API - this is the real folder reading
+  var gallery=document.getElementById('gallery');var empty=document.getElementById('gallery-empty');if(!gallery) return;
+  var CONFIG={owner:"",repo:"",branch:"main"};
+  function show(src,name){var fig=document.createElement('figure');var im=document.createElement('img');im.src=src;im.alt=name;im.loading='lazy';im.onclick=function(){document.getElementById('lightImg').src=src;document.getElementById('lightCap').textContent=name;document.getElementById('lightbox').classList.add('open')};var cap=document.createElement('figcaption');cap.textContent=name;fig.appendChild(im);fig.appendChild(cap);gallery.appendChild(fig);if(empty) empty.style.display='none';}
+  function isImage(n){return /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(n)}
+  var host=window.location.hostname;var path=window.location.pathname.split('/').filter(Boolean);
+  if(!CONFIG.owner && host.endsWith('.github.io')){CONFIG.owner=host.split('.')[0];if(path.length>0) CONFIG.repo=path[0];}
   if(CONFIG.owner && CONFIG.repo){
-    fetch('https://api.github.com/repos/'+CONFIG.owner+'/'+CONFIG.repo+'/contents/photo?ref='+CONFIG.branch)
-      .then(function(r){ if(!r.ok) throw new Error('API '+r.status); return r.json(); })
-      .then(function(list){
-        var files = list.filter(function(f){ return f.type==='file' && isImage(f.name); });
-        if(files.length===0){ if(empty) empty.style.display='block'; return; }
-        files.forEach(function(f){ show(f.download_url, f.name); });
-      })
-      .catch(function(){ fallback(); });
-  } else {
-    // Local preview (file:// or localhost): API not available, try direct photo/ files via fetch of listing is not possible,
-    // so we show a hint. On GitHub Pages the API branch above will run.
-    fallback();
-  }
-  // Fallback only for local test - on GitHub Pages it is not used if API works
-  function fallback(){
-    // Try photo/1.jpg ... photo/30.jpg just to preview locally
-    var found=0, checked=0;
-    for(var i=1;i<=30;i++){
-      (function(n){
-        var img=new Image();
-        img.onload=function(){ found++; show('photo/'+n+'.jpg', n+'.jpg'); };
-        img.onerror=function(){ checked++; if(checked===30 && found===0 && gallery.children.length===0){ if(empty) empty.style.display='block'; } };
-        img.src='photo/'+n+'.jpg';
-      })(i);
-    }
-  }
+    fetch('https://api.github.com/repos/'+CONFIG.owner+'/'+CONFIG.repo+'/contents/photo?ref='+CONFIG.branch).then(function(r){if(!r.ok) throw new Error('API '+r.status);return r.json();}).then(function(list){var files=list.filter(function(f){return f.type==='file' && isImage(f.name)});if(files.length===0){if(empty) empty.style.display='block';return;}files.forEach(function(f){show(f.download_url,f.name)});}).catch(function(){fallback();});
+  } else {fallback();}
+  function fallback(){var found=0,checked=0;for(var i=1;i<=30;i++){(function(n){var img=new Image();img.onload=function(){found++;show('photo/'+n+'.jpg',n+'.jpg')};img.onerror=function(){checked++;if(checked===30 && found===0 && gallery.children.length===0){if(empty) empty.style.display='block'}};img.src='photo/'+n+'.jpg';})(i);}}
 })();
 </script>
 </body></html>
